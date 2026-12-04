@@ -1,23 +1,53 @@
 import { useState } from "react";
-import { TrendingUp, PenTool, Clapperboard, Megaphone, ChevronDown } from "lucide-react";
+import {
+  Briefcase,
+  TrendingUp,
+  Target,
+  PenTool,
+  MonitorSmartphone,
+  Clapperboard,
+  Megaphone,
+  ChevronDown,
+} from "lucide-react";
 import SectionHeading from "./ui/SectionHeading.jsx";
 import Reveal, { trackPointer } from "./ui/Reveal.jsx";
 
-// Descriptions from the Growth Era Company Profile 2026; lists from the redesign brief.
-// `motion` picks each row's icon animation (see .svc-icon-* in index.css).
+// Service categories and lists as supplied by Growth Era (2026 update);
+// descriptions follow the Company Profile wording where one existed.
+// `motion` picks each row's icon animation (see .svc-* in index.css).
 export const SERVICES = [
+  {
+    title: "Business Consultation",
+    icon: Briefcase,
+    motion: "draw",
+    desc: "Clear guidance for your business and marketing decisions, grounded in an understanding of your market and competitors.",
+    items: [
+      "Business & Marketing Consultation",
+      "Growth Planning",
+      "Market & Competitor Insights",
+    ],
+  },
   {
     title: "Strategy & Growth",
     icon: TrendingUp,
     motion: "rise",
-    desc: "Structured strategies and effective digital campaigns, powered by audience insight, creative messaging, targeted advertising, and performance analysis.",
+    desc: "Structured strategies powered by audience insight, clear planning, and performance analysis.",
     items: [
       "Marketing Strategy & Planning",
       "Social Media Management",
-      "Digital Advertising & Media Buying",
-      "Campaign Management & Optimization",
-      "Marketing Analytics & Reporting",
+      "Analytics & Reporting",
+    ],
+  },
+  {
+    title: "Performance Marketing & Media Buying",
+    icon: Target,
+    motion: "shout",
+    desc: "Paid campaigns that reach the right audience, optimized continuously and tracked against return on investment.",
+    items: [
+      "Paid Campaigns on Meta, Google & TikTok",
       "Audience Targeting",
+      "Campaign Optimization",
+      "ROI Tracking",
     ],
   },
   {
@@ -26,12 +56,22 @@ export const SERVICES = [
     motion: "draw",
     desc: "A strong brand is more than a logo. It's how a business looks, communicates, and connects.",
     items: [
-      "Brand Strategy & Identity",
+      "Brand Identity",
       "Logo Design",
       "Graphic Design",
       "Art Direction",
-      "Creative Concepts",
-      "Corporate & Promotional Materials",
+    ],
+  },
+  {
+    title: "Website Development",
+    icon: MonitorSmartphone,
+    motion: "rise",
+    desc: "Websites, landing pages, and online stores designed for your brand, ready for search engines, and built for mobile.",
+    items: [
+      "Website Design & Development",
+      "Landing Pages",
+      "E-Commerce Stores",
+      "SEO-Ready, Mobile-Friendly Sites",
     ],
   },
   {
@@ -40,26 +80,21 @@ export const SERVICES = [
     motion: "clap",
     desc: "We turn brand messages into engaging content and visual stories. From direction to final assets, every piece serves a purpose.",
     items: [
-      "Content Strategy & Creation",
-      "Photography & Video Production",
+      "Photo & Video Production",
       "Reels & Short-Form Video",
-      "Copywriting",
-      "Visual Storytelling",
-      "Advertising Campaign Production",
+      "Content Creation",
     ],
   },
   {
-    title: "Events & Advertising",
+    title: "PR, Events & Advertising",
     icon: Megaphone,
     motion: "shout",
-    desc: "Events are moments to connect and leave a lasting impression. We capture them and turn them into brand experiences, from on-ground coverage to campaigns.",
+    desc: "Public relations, events, and campaigns that leave a lasting impression, from media outreach and on-ground coverage to brand activations.",
     items: [
-      "Event Photography & Videography",
-      "On-Site Content Creation",
-      "Interviews & Behind-the-Scenes Coverage",
-      "Event Promotional Campaigns",
-      "Brand Activation Creative",
-      "Advertising Materials",
+      "Public Relations & Media Outreach",
+      "Event Coverage",
+      "Brand Activations",
+      "Advertising Campaigns",
     ],
   },
 ];

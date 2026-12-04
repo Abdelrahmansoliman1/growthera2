@@ -10,7 +10,7 @@
 //   slug: "client-campaign",             // unique id, used for the image folder
 //   client: "Client Name",
 //   title: "Campaign or project name",
-//   category: "Branding & Creative",     // one of the four service categories
+//   category: "Branding & Creative",     // one of the service categories in Services.jsx
 //   year: "2026",                        // optional
 //   cover: "/work/client-campaign/cover.webp",
 //   coverAlt: "What the cover image shows",

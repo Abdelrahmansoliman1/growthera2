@@ -1,11 +1,13 @@
 const ITEMS = [
+  "Business Consultation",
   "Strategy & Growth",
-  "Branding & Creative",
-  "Content & Production",
-  "Events & Advertising",
-  "Social Media",
+  "Performance Marketing",
   "Media Buying",
-  "Photo & Video",
+  "Branding & Creative",
+  "Website Development",
+  "Content & Production",
+  "PR & Events",
+  "Social Media",
   "Brand Activations",
 ];
 
