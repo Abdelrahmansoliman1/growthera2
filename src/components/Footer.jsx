@@ -1,8 +1,12 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { NAV_LINKS } from "./Header.jsx";
 import { SERVICES } from "./Services.jsx";
 import { CONTACT_DETAILS } from "./Contact.jsx";
 import { SOCIAL_LINKS } from "../data/social.js";
+
+// Office address; the link opens a Google Maps search for it.
+const ADDRESS = "25 El-Eqbal Street, Laurent, El Raml, Alexandria, Egypt";
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
 
 const linkClass =
   "group inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-200 hover:text-white";
@@ -114,6 +118,19 @@ export default function Footer() {
                 </FooterLink>
               </li>
             ))}
+            <li className="flex items-start gap-3">
+              <MapPin size={15} className="mt-0.5 shrink-0 text-era-green" aria-hidden="true" />
+              <address className="not-italic">
+                <FooterLink href={MAPS_URL} external>
+                  <span className="sr-only">Address: </span>
+                  25 El-Eqbal Street,
+                  <br />
+                  Laurent, El Raml,
+                  <br />
+                  Alexandria, Egypt
+                </FooterLink>
+              </address>
+            </li>
           </Column>
         </div>
 
