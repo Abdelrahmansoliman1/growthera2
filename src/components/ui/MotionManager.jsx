@@ -7,7 +7,9 @@ import { useEffect } from "react";
 // 2. Subtle scroll parallax: any element with data-parallax="0.1" drifts
 //    by that fraction of its distance from the middle of the screen.
 //    Uses the CSS `translate` property so it combines with other transforms.
-//    Skipped entirely for visitors who prefer reduced motion.
+//    Skipped for visitors who prefer reduced motion, and on phones and touch
+//    screens: there the page scrolls on a separate thread, so scroll-linked
+//    movement lags behind the finger and makes scrolling feel jerky.
 const LOOPING = ".animate-float, .animate-glow, .marquee-track";
 
 export default function MotionManager() {
@@ -24,6 +26,7 @@ export default function MotionManager() {
 
     // --- 2. Scroll parallax ---
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const touch = window.matchMedia("(pointer: coarse), (max-width: 767px)");
     let frame = 0;
     const items = [...document.querySelectorAll("[data-parallax]")];
 
@@ -43,7 +46,7 @@ export default function MotionManager() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     const start = () => {
-      if (reduce.matches || items.length === 0) {
+      if (reduce.matches || touch.matches || items.length === 0) {
         items.forEach((el) => (el.style.translate = ""));
         return;
       }
@@ -64,11 +67,13 @@ export default function MotionManager() {
 
     start();
     reduce.addEventListener("change", onPreferenceChange);
+    touch.addEventListener("change", onPreferenceChange);
 
     return () => {
       pauseObserver?.disconnect();
       stop();
       reduce.removeEventListener("change", onPreferenceChange);
+      touch.removeEventListener("change", onPreferenceChange);
     };
   }, []);
 

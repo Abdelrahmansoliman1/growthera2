@@ -47,8 +47,8 @@ export default function Approach() {
   };
 
   // Fill reaches the active node on phones, and runs into its column on desktop.
-  const progressMobile = `${(active / (STEPS.length - 1)) * 100}%`;
-  const progress = `${((active + 1) / STEPS.length) * 100}%`;
+  const progressMobile = active / (STEPS.length - 1);
+  const progress = (active + 1) / STEPS.length;
 
   return (
     <section
@@ -88,13 +88,14 @@ export default function Approach() {
         <div ref={ref} className="relative">
           {/* Track + fill */}
           <div className="absolute left-[19px] top-5 bottom-5 w-px bg-line lg:left-0 lg:right-0 lg:top-[19px] lg:bottom-auto lg:h-px lg:w-auto" aria-hidden="true">
+            {/* Scaled rather than resized, so the GPU animates it without re-layout */}
             <div
-              className="absolute left-0 top-0 w-full bg-era-green transition-[height] duration-700 ease-out lg:hidden"
-              style={{ height: inView ? progressMobile : "0%" }}
+              className="absolute inset-0 origin-top bg-era-green transition-transform duration-700 ease-out lg:hidden"
+              style={{ transform: `scaleY(${inView ? progressMobile : 0})` }}
             />
             <div
-              className="absolute left-0 top-0 h-full bg-era-green transition-[width] duration-700 ease-out hidden lg:block"
-              style={{ width: inView ? progress : "0%" }}
+              className="absolute inset-0 origin-left bg-era-green transition-transform duration-700 ease-out hidden lg:block"
+              style={{ transform: `scaleX(${inView ? progress : 0})` }}
             />
           </div>
 
@@ -113,14 +114,21 @@ export default function Approach() {
                     className="group w-full text-left flex gap-6 lg:flex-col lg:gap-8"
                   >
                     <span
-                      className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border font-display text-sm transition-all duration-500 ${
+                      className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border font-display text-sm transition-[background-color,border-color,color,transform] duration-500 ${
                         isActive
-                          ? "bg-era-green border-era-green text-ink scale-110 shadow-[0_0_30px_rgba(139,230,0,0.45)]"
+                          ? "bg-era-green border-era-green text-ink scale-110"
                           : done
                             ? "bg-ink border-era-green text-era-green"
                             : "bg-ink border-line text-muted group-hover:border-era-green/60"
                       }`}
                     >
+                      {/* Glow fades in (cheap) instead of animating the shadow itself */}
+                      <span
+                        className={`pointer-events-none absolute inset-0 rounded-full shadow-[0_0_30px_rgba(139,230,0,0.45)] transition-opacity duration-500 ${
+                          isActive ? "opacity-100" : "opacity-0"
+                        }`}
+                        aria-hidden="true"
+                      />
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="block pt-1.5 lg:pt-0">
