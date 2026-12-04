@@ -73,7 +73,7 @@ export default function Header() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled && !menuOpen
-          ? "bg-ink/80 backdrop-blur-md border-b border-line"
+          ? "bg-ink/90 backdrop-blur-md border-b border-line"
           : "bg-transparent border-b border-transparent"
       }`}
     >

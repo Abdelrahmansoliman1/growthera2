@@ -4,7 +4,7 @@ import Marquee from "./components/Marquee.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import About from "./components/About.jsx";
 import Services from "./components/Services.jsx";
-import Process from "./components/Process.jsx";
+import Approach from "./components/Approach.jsx";
 import Industries from "./components/Industries.jsx";
 import WhyUs from "./components/WhyUs.jsx";
 import Contact from "./components/Contact.jsx";
@@ -19,8 +19,8 @@ export default function App() {
       <Hero />
       <Marquee />
       <About />
+      <Approach />
       <Services />
-      <Process />
       <Industries />
       <WhyUs />
       <Contact />

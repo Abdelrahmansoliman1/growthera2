@@ -179,6 +179,17 @@ body {
   transform: none;
 }
 
+/* Accent line under section headings draws in when its Reveal appears. */
+.reveal .reveal-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.reveal.is-visible .reveal-line {
+  transform: scaleX(1);
+}
+
 /* After the entrance: snappy transitions for hover effects. */
 .reveal.is-settled {
   transition: opacity 0.3s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -334,5 +345,10 @@ body {
 
   .lift.is-settled:hover {
     transform: none;
+  }
+
+  .reveal .reveal-line {
+    transform: none;
+    transition: none;
   }
 }
