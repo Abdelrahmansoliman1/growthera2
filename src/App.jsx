@@ -12,6 +12,7 @@ import WhyUs from "./components/WhyUs.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import MotionManager from "./components/ui/MotionManager.jsx";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
       <Contact />
       <Footer />
       <BackToTop />
+      <MotionManager />
     </div>
   );
 }

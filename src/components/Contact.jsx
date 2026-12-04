@@ -255,7 +255,7 @@ export default function Contact() {
             </ul>
           </Reveal>
 
-          <Reveal delay={200} className="hidden xl:block pointer-events-none absolute right-0 bottom-0 w-[180px]" aria-hidden="true">
+          <Reveal delay={200} className="hidden xl:block pointer-events-none absolute right-0 bottom-0 w-[180px]" data-parallax="0.1" aria-hidden="true">
             <img
               src="/brand/arrows-3d.webp"
               alt=""

@@ -190,6 +190,19 @@ body {
   transform: scaleX(1);
 }
 
+/* Section headings wipe upwards into view, echoing the hero headline. */
+.reveal .heading-wipe {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(0.35em);
+  transition: clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.reveal.is-visible .heading-wipe {
+  clip-path: inset(0 0 -15% 0);
+  transform: none;
+}
+
 /* After the entrance: snappy transitions for hover effects. */
 .reveal.is-settled {
   transition: opacity 0.3s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -293,9 +306,11 @@ body {
 }
 
 /* Transitions for .lift come from .reveal.is-settled (lift is always used on Reveal). */
-.lift.is-settled:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.35);
+@media (hover: hover) {
+  .lift.is-settled:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 40px -24px rgba(139, 230, 0, 0.25);
+  }
 }
 
 /* ---------- Service rows: icon pops in, then each has its own hover motion ---------- */
@@ -377,8 +392,15 @@ body {
 }
 
 /* Client tiles lift slightly on hover (after the entrance finishes). */
-.client-tile.is-settled:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .client-tile.is-settled:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Set by MotionManager on looping animations that are off screen. */
+.anim-paused {
+  animation-play-state: paused !important;
 }
 
 /* ---------- Touch screens and phones ---------- */
@@ -428,6 +450,12 @@ body {
 
   .lift.is-settled:hover {
     transform: none;
+  }
+
+  .reveal .heading-wipe {
+    clip-path: none;
+    transform: none;
+    transition: none;
   }
 
   .reveal .reveal-line,

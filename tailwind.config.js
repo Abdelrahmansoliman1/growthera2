@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
+  // hover: styles only apply on devices with a real pointer, so a tap on a
+  // phone doesn't leave a card stuck in its hover state.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       // Brand palette from the Growth Era Company Profile 2026.

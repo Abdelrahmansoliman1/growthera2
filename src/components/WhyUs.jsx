@@ -19,6 +19,7 @@ export default function WhyUs() {
     >
       <div
         className="pointer-events-none absolute -right-40 top-10 h-[460px] w-[460px] rounded-full bg-era-green/10 blur-[130px]"
+        data-parallax="0.2"
         aria-hidden="true"
       />
 

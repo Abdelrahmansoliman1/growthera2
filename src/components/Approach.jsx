@@ -16,17 +16,30 @@ export default function Approach() {
   const [ref, inView] = useInView({ threshold: 0.35 });
   const [active, setActive] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
 
-  // Walks through the steps once the timeline is on screen, until the
+  // Live visibility (inView above stays true once seen), so the auto-play
+  // pauses whenever the timeline is scrolled out of view.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), {
+      threshold: 0.2,
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  // Walks through the steps while the timeline is on screen, until the
   // visitor picks a step themselves. Off for reduced-motion users.
   useEffect(() => {
-    if (!inView || touched) return;
+    if (!inView || !onScreen || touched) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setActive((a) => (a + 1) % STEPS.length);
     }, AUTO_ADVANCE_MS);
     return () => clearInterval(timer);
-  }, [inView, touched]);
+  }, [inView, onScreen, touched]);
 
   const select = (i) => {
     setTouched(true);
@@ -44,6 +57,7 @@ export default function Approach() {
     >
       <div
         className="pointer-events-none absolute -left-40 top-1/3 h-[420px] w-[420px] rounded-full bg-era-green/10 blur-[120px]"
+        data-parallax="0.2"
         aria-hidden="true"
       />
 
@@ -59,7 +73,7 @@ export default function Approach() {
               creativity, and execution with a clear purpose.
             </Reveal>
           </div>
-          <Reveal delay={150} className="hidden lg:block w-[240px] xl:w-[280px]" aria-hidden="true">
+          <Reveal delay={150} className="hidden lg:block w-[240px] xl:w-[280px]" data-parallax="0.1" aria-hidden="true">
             <img
               src="/brand/chart-3d.webp"
               alt=""

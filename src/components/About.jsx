@@ -46,7 +46,7 @@ export default function About() {
             </p>
           </div>
         </Reveal>
-        <Reveal delay={150} className="hidden lg:block w-[260px] xl:w-[300px]" aria-hidden="true">
+        <Reveal delay={150} className="hidden lg:block w-[260px] xl:w-[300px]" data-parallax="0.12" aria-hidden="true">
           <img
             src="/brand/arrow-3d.webp"
             alt=""
