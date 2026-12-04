@@ -53,7 +53,7 @@ export default function Approach() {
   return (
     <section
       id="approach"
-      className="relative scroll-mt-20 overflow-hidden bg-ink border-t border-line px-6 md:px-10 py-24 md:py-32"
+      className="relative scroll-mt-20 overflow-hidden bg-ink border-t border-line px-6 md:px-10 py-16 md:py-32"
     >
       <div
         className="pointer-events-none absolute -left-40 top-1/3 h-[420px] w-[420px] rounded-full bg-era-green/10 blur-[120px]"
@@ -62,7 +62,7 @@ export default function Approach() {
       />
 
       <div className="relative max-w-site mx-auto">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-10 items-end mb-16 md:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-end mb-12 md:mb-20">
           <div>
             <SectionHeading eyebrow="Our Approach">
               Strategy meets <span className="text-era-green">creativity.</span>
@@ -73,7 +73,7 @@ export default function Approach() {
               creativity, and execution with a clear purpose.
             </Reveal>
           </div>
-          <Reveal delay={150} className="hidden lg:block w-[240px] xl:w-[280px]" data-parallax="0.1" aria-hidden="true">
+          <Reveal delay={150} className="order-first lg:order-none w-28 sm:w-36 ml-auto -mb-4 lg:mb-0 lg:ml-0 lg:w-[240px] xl:w-[280px]" data-parallax="0.1" aria-hidden="true">
             <img
               src="/brand/chart-3d.webp"
               alt=""
@@ -148,7 +148,7 @@ export default function Approach() {
 
         <Reveal
           as="p"
-          className="mt-16 md:mt-20 font-display font-medium text-lg md:text-xl border-l-2 border-era-green pl-4"
+          className="mt-12 md:mt-20 font-display font-medium text-lg md:text-xl border-l-2 border-era-green pl-4"
         >
           Every action has a purpose. Every idea starts with a reason.
         </Reveal>

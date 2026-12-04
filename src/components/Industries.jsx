@@ -1,5 +1,6 @@
 import Eyebrow from "./ui/Eyebrow.jsx";
 import Reveal from "./ui/Reveal.jsx";
+import Swipe from "./ui/Swipe.jsx";
 
 // From the Growth Era Company Profile 2026.
 const INDUSTRIES = [
@@ -14,8 +15,8 @@ const INDUSTRIES = [
 // Compact band of the industries we work across.
 export default function Industries() {
   return (
-    <section id="industries" className="scroll-mt-20 bg-surface border-y border-line px-6 md:px-10 py-20 md:py-24">
-      <div className="max-w-site mx-auto grid lg:grid-cols-[0.8fr_2fr] gap-12 lg:gap-16">
+    <section id="industries" className="scroll-mt-20 bg-surface border-y border-line px-6 md:px-10 py-14 md:py-24">
+      <div className="max-w-site mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_2fr] gap-8 lg:gap-16">
         <Reveal>
           <Eyebrow dark>Industries We Understand</Eyebrow>
           <h2 className="font-display font-semibold uppercase tracking-tight leading-[1.1] text-2xl md:text-3xl">
@@ -28,13 +29,13 @@ export default function Industries() {
           </p>
         </Reveal>
 
-        <ul className="grid sm:grid-cols-2 xl:grid-cols-3 gap-px bg-line border border-line">
+        <Swipe gridClass="md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-px md:bg-line md:border md:border-line" itemClass="!w-[70%] sm:!w-[45%] md:!w-auto" label="Industries">
           {INDUSTRIES.map((ind, i) => (
             <Reveal
               as="li"
               key={ind.title}
               delay={(i % 3) * 90}
-              className="group relative bg-surface hover:bg-ink p-6 transition-colors duration-300"
+              className="group relative bg-ink md:bg-surface hover:bg-ink border border-line md:border-0 p-6 transition-colors duration-300"
             >
               <span
                 className="absolute left-0 top-0 h-px w-0 bg-era-green transition-[width] duration-500 group-hover:w-full"
@@ -45,7 +46,7 @@ export default function Industries() {
               <div className="text-sm text-muted leading-relaxed">{ind.desc}</div>
             </Reveal>
           ))}
-        </ul>
+        </Swipe>
       </div>
     </section>
   );

@@ -27,7 +27,7 @@ export default function Hero() {
     <section
       id="home"
       onMouseMove={handlePointer}
-      className="relative overflow-hidden bg-ink text-white px-6 md:px-10 pt-32 pb-24 lg:pt-28 lg:pb-20 min-h-[100svh] flex flex-col justify-center"
+      className="relative overflow-hidden bg-ink text-white px-6 md:px-10 pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-28 lg:pb-20 min-h-[100svh] flex flex-col justify-center"
     >
       {/* Background: grid lines, drifting green glow, glow that follows the pointer */}
       <div className="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
@@ -37,10 +37,10 @@ export default function Hero() {
       />
       <div className="hero-pointer absolute inset-0 pointer-events-none" aria-hidden="true" />
 
-      <div className="relative w-full max-w-site mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-10">
+      <div className="relative w-full max-w-site mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-4 sm:gap-8 lg:gap-10">
         {/* 3D G — background on phones/tablets, its own column on desktop */}
         <div
-          className="hero-art pointer-events-none absolute -right-20 -top-16 w-[68vw] max-w-[380px] opacity-30 sm:opacity-40 lg:static lg:order-2 lg:w-full lg:max-w-[520px] lg:justify-self-end lg:opacity-100"
+          className="hero-art pointer-events-none relative justify-self-center w-[58vw] max-w-[300px] sm:max-w-[340px] lg:order-2 lg:w-full lg:max-w-[520px] lg:justify-self-end"
           aria-hidden="true"
         >
           <div className="animate-logo-in" style={{ animationDelay: "200ms" }}>
@@ -102,7 +102,7 @@ export default function Hero() {
         style={{ animationDelay: "1300ms" }}
         aria-label="Scroll to About"
       >
-        <span className="tracked-label text-[10px]">Scroll</span>
+        <span className="tracked-label text-[11px]">Scroll</span>
         <ArrowDown size={16} className="animate-bounce" />
       </a>
     </section>

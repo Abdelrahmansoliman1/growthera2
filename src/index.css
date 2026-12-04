@@ -477,3 +477,31 @@ body {
     transform: none !important;
   }
 }
+
+/* Swipe rows (phones): hide the scrollbar but keep native swiping. */
+.swipe {
+  scrollbar-width: none;
+}
+
+.swipe::-webkit-scrollbar {
+  display: none;
+}
+
+/* Second client-logo row on phones drifts the other way. */
+.marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+
+/* Reduced motion: the logo rows don't drift, so let them be swiped instead. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-rows {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-inline: 1.5rem;
+  }
+
+  .logo-rows [aria-hidden="true"] {
+    display: none;
+  }
+}

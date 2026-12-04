@@ -100,8 +100,8 @@ export default function Header() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="relative z-10 max-w-site mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-        <a href="#home" onClick={close} className="animate-logo-in shrink-0" aria-label="Growth Era — back to top">
+      <div className={`relative z-10 max-w-site mx-auto px-6 md:px-10 h-20 flex items-center justify-between ${menuOpen ? "bg-ink" : ""}`}>
+        <a href="#home" onClick={close} className="animate-logo-in shrink-0 py-1.5" aria-label="Growth Era — back to top">
           <img
             src="/brand/logo-wordmark.webp"
             alt="Growth Era"
@@ -152,10 +152,10 @@ export default function Header() {
       >
         <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-era-green/10 blur-[90px]" />
         <nav
-          className="relative h-full flex flex-col justify-center px-6 md:px-10 pt-20 pb-10"
+          className="relative h-full overflow-y-auto overscroll-contain flex flex-col px-6 md:px-10 pt-24 pb-10 [@media(max-height:640px)]:pt-20"
           aria-label="Mobile"
         >
-          <ul className="flex flex-col gap-2">
+          <ul className="mt-auto flex flex-col gap-2 [@media(max-height:640px)]:gap-0">
             {NAV_LINKS.map((l, i) => (
               <li
                 key={l.href}
@@ -168,18 +168,18 @@ export default function Header() {
                   href={l.href}
                   onClick={close}
                   tabIndex={menuOpen ? 0 : -1}
-                  className={`group flex items-baseline gap-4 py-2 font-display font-medium text-4xl sm:text-5xl transition-colors ${
+                  className={`group flex items-baseline gap-4 py-2 font-display font-medium text-4xl sm:text-5xl [@media(max-height:640px)]:text-2xl [@media(max-height:640px)]:py-1.5 transition-colors ${
                     active === l.href ? "text-era-green" : "text-white hover:text-era-green"
                   }`}
                 >
-                  <span className="tracked-label w-6 shrink-0 text-[10px] text-muted">0{i + 1}</span>
+                  <span className="tracked-label w-6 shrink-0 text-[11px] text-muted">0{i + 1}</span>
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
           <div
-            className={`mt-10 transition-[opacity,transform] duration-500 ease-out ${
+            className={`mt-10 mb-auto [@media(max-height:640px)]:mt-6 transition-[opacity,transform] duration-500 ease-out ${
               menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: menuOpen ? "420ms" : "0ms" }}

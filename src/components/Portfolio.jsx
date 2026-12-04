@@ -25,7 +25,7 @@ function WorkCard({ project, large, onOpen }) {
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent opacity-90" />
       <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 flex items-end justify-between gap-4">
         <div className="transition-transform duration-500 ease-out group-hover:-translate-y-1">
-          <div className="tracked-label text-[10px] text-era-green mb-2">
+          <div className="tracked-label text-[11px] text-era-green mb-2">
             {project.category}
             {project.year ? ` · ${project.year}` : ""}
           </div>
@@ -68,7 +68,7 @@ function ProjectDialog({ project, onClose }) {
       {project && (
         <div>
           <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-ink/95 px-6 py-4">
-            <div className="tracked-label text-[10px] text-era-green">{project.category}</div>
+            <div className="tracked-label text-[11px] text-era-green">{project.category}</div>
             <button type="button" onClick={onClose} className="p-2 -mr-2 text-white hover:text-era-green" aria-label="Close project">
               <X size={22} />
             </button>

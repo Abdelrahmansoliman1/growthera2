@@ -48,9 +48,9 @@ export function SocialIcons({ className = "" }) {
   );
 }
 
-function Column({ title, children }) {
+function Column({ title, className = "", children }) {
   return (
-    <div>
+    <div className={className}>
       <h3 className="tracked-label text-[11px] text-white mb-5">{title}</h3>
       <ul className="flex flex-col gap-3">{children}</ul>
     </div>
@@ -61,15 +61,15 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-ink border-t border-line px-6 md:px-10 pt-20 pb-8">
+    <footer className="relative overflow-hidden bg-ink border-t border-line px-6 md:px-10 pt-14 md:pt-20 pb-8">
       <div
         className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-era-green/60 to-transparent"
         aria-hidden="true"
       />
 
       <div className="relative max-w-site mx-auto">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div className="max-w-xs">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:gap-12">
+          <div className="col-span-2 lg:col-span-1 max-w-xs">
             <a href="#home" aria-label="Growth Era — back to top" className="inline-block">
               <img
                 src="/brand/logo-wordmark.webp"
@@ -104,7 +104,7 @@ export default function Footer() {
             ))}
           </Column>
 
-          <Column title="Contact">
+          <Column title="Contact" className="col-span-2 sm:col-span-1">
             {CONTACT_DETAILS.map(({ icon: Icon, ...d }) => (
               <li key={d.label} className="flex items-center gap-3">
                 <Icon size={15} className="shrink-0 text-era-green" aria-hidden="true" />
@@ -117,9 +117,9 @@ export default function Footer() {
           </Column>
         </div>
 
-        <div className="mt-16 flex flex-col-reverse gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 md:mt-16 flex flex-col-reverse gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted">© {year} Growth Era. All rights reserved.</p>
-          <a href="#home" className="tracked-label text-[10px] text-muted hover:text-era-green transition-colors">
+          <a href="#home" className="tracked-label inline-block py-3 text-[11px] text-muted hover:text-era-green transition-colors">
             Back to top ↑
           </a>
         </div>

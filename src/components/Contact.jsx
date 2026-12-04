@@ -112,7 +112,8 @@ export default function Contact() {
         widgetIdRef.current = turnstile.render(turnstileRef.current, {
           sitekey: TURNSTILE_SITE_KEY,
           theme: "dark",
-          size: "flexible",
+          // "flexible" needs at least 300px; very small phones get the compact widget.
+          size: turnstileRef.current.offsetWidth >= 300 ? "flexible" : "compact",
           callback: (token) => setTurnstileToken(token),
           "expired-callback": () => setTurnstileToken(""),
           "error-callback": () => setTurnstileToken(""),
@@ -179,14 +180,14 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-20 overflow-hidden bg-ink border-t border-line px-6 md:px-10 py-24 md:py-32"
+      className="relative scroll-mt-20 overflow-hidden bg-ink border-t border-line px-6 md:px-10 py-16 md:py-32"
     >
       <div
         className="animate-glow pointer-events-none absolute -left-32 bottom-0 h-[300px] w-[300px] rounded-full bg-era-green/15 blur-[100px] md:h-[520px] md:w-[520px] md:blur-[140px]"
         aria-hidden="true"
       />
 
-      <div className="relative max-w-site mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20">
+      <div className="relative max-w-site mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20">
         <div className="relative">
           <SectionHeading eyebrow="Contact">
             Let's grow
@@ -219,7 +220,7 @@ export default function Contact() {
                       <Icon size={18} aria-hidden="true" />
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="tracked-label block text-[10px] text-muted">{d.label}</span>
+                      <span className="tracked-label block text-[11px] text-muted">{d.label}</span>
                       <span className="block truncate text-white" dir={d.ltr ? "ltr" : undefined}>
                         {d.value}
                       </span>
@@ -266,7 +267,7 @@ export default function Contact() {
           </Reveal>
         </div>
 
-        <Reveal delay={150} className="cut-card self-start border border-line bg-surface p-6 sm:p-8 md:p-10">
+        <Reveal delay={150} className="cut-card self-start min-w-0 border border-line bg-surface p-5 sm:p-8 md:p-10">
           {status === "success" ? (
             <div className="animate-fade-up flex flex-col items-start gap-4 py-8" role="status">
               <span className="grid h-14 w-14 place-items-center bg-era-green/10 text-era-green">
