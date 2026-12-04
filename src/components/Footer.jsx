@@ -134,11 +134,8 @@ export default function Footer() {
           </Column>
         </div>
 
-        <div className="mt-12 md:mt-16 flex flex-col-reverse gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-muted">© {year} Growth Era. All rights reserved.</p>
-          <a href="#home" className="tracked-label inline-block py-3 text-[11px] text-muted hover:text-era-green transition-colors">
-            Back to top ↑
-          </a>
+        <div className="mt-12 md:mt-16 border-t border-line pt-8">
+          <p className="text-center text-xs text-muted">© {year} Growth Era. All rights reserved.</p>
         </div>
       </div>
     </footer>
