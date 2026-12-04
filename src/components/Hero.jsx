@@ -1,57 +1,105 @@
 import { ArrowDown } from "lucide-react";
-import Logo from "./Logo.jsx";
 import Eyebrow from "./ui/Eyebrow.jsx";
 import PrimaryButton from "./ui/PrimaryButton.jsx";
 import GhostButton from "./ui/GhostButton.jsx";
-import { trackPointer } from "./ui/Reveal.jsx";
+
+const LINES = [
+  { text: "We don't just", accent: false },
+  { text: "market brands.", accent: false },
+  { text: "We help them", accent: true },
+  { text: "grow.", accent: true },
+];
+
+// Pointer position for the glow (px) and the 3D G parallax (-1 to 1).
+function handlePointer(e) {
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  el.style.setProperty("--x", `${x}px`);
+  el.style.setProperty("--y", `${y}px`);
+  el.style.setProperty("--px", ((x / rect.width) * 2 - 1).toFixed(3));
+  el.style.setProperty("--py", ((y / rect.height) * 2 - 1).toFixed(3));
+}
 
 export default function Hero() {
   return (
     <section
       id="home"
-      onMouseMove={trackPointer}
-      className="hero relative overflow-hidden bg-neutral-950 text-white px-6 md:px-10 py-28 md:py-0 min-h-screen md:h-screen flex flex-col justify-center"
+      onMouseMove={handlePointer}
+      className="relative overflow-hidden bg-ink text-white px-6 md:px-10 pt-32 pb-24 lg:pt-28 lg:pb-20 min-h-[100svh] flex flex-col justify-center"
     >
       {/* Background: grid lines, drifting green glow, glow that follows the pointer */}
-      <div className="hero-grid absolute inset-0 pointer-events-none" />
-      <div className="animate-glow absolute -right-24 top-1/3 h-[240px] w-[240px] bg-era-green/15 blur-[70px] md:-right-40 md:top-1/4 md:h-[520px] md:w-[520px] md:bg-era-green/20 md:blur-[120px] rounded-full pointer-events-none" />
-      <div className="hero-pointer absolute inset-0 pointer-events-none" />
+      <div className="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div
+        className="animate-glow absolute -right-24 top-1/4 h-[260px] w-[260px] bg-era-green/15 blur-[80px] lg:right-[8%] lg:top-1/4 lg:h-[520px] lg:w-[520px] lg:bg-era-green/20 lg:blur-[130px] rounded-full pointer-events-none"
+        aria-hidden="true"
+      />
+      <div className="hero-pointer absolute inset-0 pointer-events-none" aria-hidden="true" />
 
-      <div className="animate-float absolute -right-16 top-24 md:-right-10 md:top-1/2 md:-translate-y-1/2 opacity-15 md:opacity-25 pointer-events-none">
-        <Logo light className="h-[260px] w-[260px] md:h-[460px] md:w-[460px] drop-shadow-[0_0_24px_rgba(134,224,0,0.25)] md:drop-shadow-[0_0_60px_rgba(134,224,0,0.35)]" />
-      </div>
-
-      <div className="relative max-w-4xl mx-auto lg:-translate-x-72">
-        <div className="animate-fade-up" style={{ animationDelay: "100ms" }}>
-          <Eyebrow dark>Integrated Marketing &amp; Creative Agency</Eyebrow>
-        </div>
-        <h1 className="font-display font-bold tracking-tight leading-[1.05] text-5xl sm:text-6xl md:text-7xl">
-          <span className="block animate-fade-up" style={{ animationDelay: "250ms" }}>
-            Marketing that
-          </span>
-          <span className="block animate-fade-up text-era-green" style={{ animationDelay: "400ms" }}>
-            grows brands.
-          </span>
-        </h1>
-        <p
-          className="mt-6 max-w-xl text-neutral-300 text-base md:text-lg leading-relaxed animate-fade-up"
-          style={{ animationDelay: "550ms" }}
+      <div className="relative w-full max-w-site mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-10">
+        {/* 3D G — background on phones/tablets, its own column on desktop */}
+        <div
+          className="hero-art pointer-events-none absolute -right-20 -top-16 w-[68vw] max-w-[380px] opacity-30 sm:opacity-40 lg:static lg:order-2 lg:w-full lg:max-w-[520px] lg:justify-self-end lg:opacity-100"
+          aria-hidden="true"
         >
-          Growth isn't a coincidence — it's built with purpose. We bring
-          together a clear vision, a strong strategy, and creative ideas that
-          make a difference, to help brands move forward and turn
-          opportunities into growth.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4 animate-fade-up" style={{ animationDelay: "700ms" }}>
-          <PrimaryButton href="#contact">Let's Grow Together</PrimaryButton>
-          <GhostButton href="#services">See what we do</GhostButton>
+          <div className="animate-logo-in" style={{ animationDelay: "200ms" }}>
+            <img
+              src="/brand/hero-g-820.webp"
+              srcSet="/brand/hero-g-480.webp 480w, /brand/hero-g-820.webp 820w"
+              sizes="(min-width: 1024px) 520px, 80vw"
+              width="820"
+              height="916"
+              alt=""
+              fetchpriority="high"
+              className="animate-float w-full h-auto drop-shadow-[0_0_50px_rgba(139,230,0,0.25)]"
+            />
+          </div>
+        </div>
+
+        <div className="relative lg:order-1">
+          <div className="animate-fade-up" style={{ animationDelay: "100ms" }}>
+            <Eyebrow dark>Integrated Marketing &amp; Creative Agency</Eyebrow>
+          </div>
+
+          <h1 className="font-display font-semibold uppercase tracking-tight leading-[1.02] text-[2.5rem] sm:text-6xl lg:text-[4.25rem] xl:text-[5rem]">
+            {LINES.map((line, i) => (
+              <span key={line.text} className="line-mask">
+                <span
+                  className={line.accent ? "text-era-green" : undefined}
+                  style={{ animationDelay: `${250 + i * 110}ms` }}
+                >
+                  {line.text}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <div
+            className="animate-draw-line mt-8 h-px w-24 bg-era-green"
+            style={{ animationDelay: "750ms" }}
+            aria-hidden="true"
+          />
+
+          <p
+            className="mt-6 max-w-xl text-muted text-base md:text-lg leading-relaxed animate-fade-up"
+            style={{ animationDelay: "800ms" }}
+          >
+            An integrated marketing and creative agency helping businesses build
+            stronger brands and grow sustainably.
+          </p>
+
+          <div className="mt-10 flex flex-wrap gap-4 animate-fade-up" style={{ animationDelay: "950ms" }}>
+            <PrimaryButton href="#services">Explore Our Services</PrimaryButton>
+            <GhostButton href="#contact">Let's Work Together</GhostButton>
+          </div>
         </div>
       </div>
 
       <a
         href="#about"
         className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-neutral-500 hover:text-era-green transition-colors animate-fade-up"
-        style={{ animationDelay: "1000ms" }}
+        style={{ animationDelay: "1300ms" }}
         aria-label="Scroll to About"
       >
         <span className="tracked-label text-[10px]">Scroll</span>

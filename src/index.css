@@ -2,14 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Base (brand: Growth Era Company Profile 2026) ---------- */
 html {
   scroll-behavior: smooth;
+  background-color: #080808;
 }
 
+body {
+  background-color: #080808;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #8be600;
+  color: #080808;
+}
+
+:focus-visible {
+  outline: 2px solid #8be600;
+  outline-offset: 3px;
+}
+
+/* Small uppercase labels (eyebrows, buttons, nav). */
 .tracked-label {
-  font-family: "Space Grotesk", sans-serif;
-  letter-spacing: 0.16em;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+/* Lock page scroll while the mobile menu is open. */
+.menu-open {
+  overflow: hidden;
 }
 
 /* Cut-corner accents that echo the angular shape of the Growth Era logomark */
@@ -34,6 +60,110 @@ html {
 
 .animate-fade-up {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Headline lines slide up from behind a mask. */
+@keyframes lineUp {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line-mask > span {
+  display: block;
+  animation: lineUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Logo entrance: fades in while a soft blur clears. */
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.animate-logo-in {
+  animation: logoIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accent line that draws itself from the left. */
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-draw-line {
+  transform-origin: left;
+  animation: drawLine 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Buttons & links ---------- */
+.btn-sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sweep:hover::before,
+.btn-sweep:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Nav underline that grows from the left. */
+.nav-link {
+  position: relative;
+  padding-block: 0.4rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #8be600;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
 }
 
 /* ---------- Scroll reveal ---------- */
@@ -67,9 +197,17 @@ html {
 .hero-pointer {
   background: radial-gradient(
     var(--hero-glow-size, 500px) circle at var(--x, 70%) var(--y, 40%),
-    rgba(134, 224, 0, 0.12),
+    rgba(139, 230, 0, 0.12),
     transparent 60%
   );
+}
+
+/* Subtle pointer parallax on the 3D G (mouse/trackpad only). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-art {
+    transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -12px), 0);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 @keyframes glow {
@@ -133,7 +271,7 @@ html {
   transition: opacity 0.3s;
   background: radial-gradient(
     var(--card-glow-size, 320px) circle at var(--x, 50%) var(--y, 50%),
-    rgba(134, 224, 0, 0.14),
+    rgba(139, 230, 0, 0.14),
     transparent 65%
   );
   pointer-events: none;
@@ -184,6 +322,9 @@ html {
   }
 
   .animate-fade-up,
+  .animate-logo-in,
+  .animate-draw-line,
+  .line-mask > span,
   .animate-glow,
   .animate-float,
   .animate-bounce,

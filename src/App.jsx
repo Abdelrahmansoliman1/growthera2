@@ -13,7 +13,7 @@ import BackToTop from "./components/BackToTop.jsx";
 
 export default function App() {
   return (
-    <div className="font-body text-neutral-900 bg-white">
+    <div className="font-body text-white bg-ink">
       <ScrollProgress />
       <Header />
       <Hero />

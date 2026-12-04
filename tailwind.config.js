@@ -3,14 +3,25 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      // Brand palette from the Growth Era Company Profile 2026.
       colors: {
+        ink: "#080808", // primary background
+        surface: "#171717", // cards, secondary surfaces
+        line: "#292929", // borders and dividers
+        muted: "#A0A0A0", // secondary text
         era: {
-          green: "#86E000",
+          green: "#8BE600", // primary accent
         },
       },
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
+        display: ["Poppins", "sans-serif"],
         body: ["Inter", "sans-serif"],
+      },
+      letterSpacing: {
+        label: "0.28em",
+      },
+      maxWidth: {
+        site: "80rem",
       },
     },
   },
