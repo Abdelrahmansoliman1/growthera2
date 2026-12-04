@@ -17,18 +17,26 @@ import MotionManager from "./components/ui/MotionManager.jsx";
 export default function App() {
   return (
     <div className="font-body text-white bg-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-era-green focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
+      >
+        Skip to content
+      </a>
       <ScrollProgress />
       <Header />
-      <Hero />
-      <Marquee />
-      <About />
-      <Approach />
-      <Services />
-      <Portfolio />
-      <Industries />
-      <Clients />
-      <WhyUs />
-      <Contact />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero />
+        <Marquee />
+        <About />
+        <Approach />
+        <Services />
+        <Portfolio />
+        <Industries />
+        <Clients />
+        <WhyUs />
+        <Contact />
+      </main>
       <Footer />
       <BackToTop />
       <MotionManager />

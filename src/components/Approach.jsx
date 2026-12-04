@@ -133,7 +133,7 @@ export default function Approach() {
                       </span>
                       <span
                         className={`mt-2 block text-sm md:text-base leading-relaxed transition-colors duration-300 ${
-                          isActive ? "text-muted" : "text-muted/60"
+                          isActive ? "text-muted" : "text-muted/80"
                         }`}
                       >
                         {step.desc}

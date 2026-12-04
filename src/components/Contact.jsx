@@ -87,7 +87,7 @@ function Field({ id, label, error, children }) {
 const inputClass = (hasError) =>
   `w-full bg-ink border ${
     hasError ? "border-red-400/70" : "border-line hover:border-white/25"
-  } focus:border-era-green focus:outline-none focus:ring-1 focus:ring-era-green/40 text-white placeholder-neutral-600 px-4 py-3.5 text-sm transition-colors duration-200 disabled:opacity-60`;
+  } focus:border-era-green focus:outline-none focus:ring-1 focus:ring-era-green/40 text-white placeholder-neutral-500 px-4 py-3.5 text-sm transition-colors duration-200 disabled:opacity-60`;
 
 export default function Contact() {
   const [form, setForm] = useState(EMPTY_FORM);

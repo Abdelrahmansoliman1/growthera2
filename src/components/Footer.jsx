@@ -51,7 +51,7 @@ export function SocialIcons({ className = "" }) {
 function Column({ title, className = "", children }) {
   return (
     <div className={className}>
-      <h3 className="tracked-label text-[11px] text-white mb-5">{title}</h3>
+      <h2 className="tracked-label text-[11px] text-white mb-5">{title}</h2>
       <ul className="flex flex-col gap-3">{children}</ul>
     </div>
   );

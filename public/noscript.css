@@ -1,0 +1,10 @@
+/* Loaded only when JavaScript is off: show content that would otherwise
+   animate in on scroll. */
+.reveal,
+.reveal .heading-wipe,
+.reveal .reveal-line,
+.num-roll > span {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
