@@ -1,6 +1,7 @@
 import Eyebrow from "./ui/Eyebrow.jsx";
 import Reveal from "./ui/Reveal.jsx";
 
+// From the Growth Era Company Profile 2026.
 const INDUSTRIES = [
   { title: "Logistics & Shipping", desc: "Corporate branding, digital content, and campaigns." },
   { title: "Food & Beverage", desc: "Visual content, social media, and digital advertising." },
@@ -10,48 +11,41 @@ const INDUSTRIES = [
   { title: "Lifestyle & Consumer Brands", desc: "Cohesive experiences across every channel." },
 ];
 
+// Compact band of the industries we work across.
 export default function Industries() {
   return (
-    <section id="industries" className="scroll-mt-20 bg-white px-6 md:px-10 py-24 md:py-28">
-      <div className="max-w-6xl mx-auto">
-        <Reveal className="grid md:grid-cols-2 gap-6 items-end mb-14">
-          <div>
-            <Eyebrow>Industries We Understand</Eyebrow>
-            <h2 className="font-display font-bold text-3xl md:text-4xl text-neutral-950">
+    <section id="industries" className="scroll-mt-20 bg-surface border-y border-line px-6 md:px-10 py-20 md:py-24">
+      <div className="max-w-site mx-auto grid lg:grid-cols-[0.8fr_2fr] gap-12 lg:gap-16">
+        <Reveal>
+          <Eyebrow dark>Industries We Understand</Eyebrow>
+          <h2 className="font-display font-semibold uppercase tracking-tight leading-[1.1] text-2xl md:text-3xl">
             Different industries.
             <br />
-            Different challenges.
-            </h2>
-          </div>
-          <p className="text-neutral-600 leading-relaxed md:text-right">
-            Every industry has its own audience and needs. Our approach adapts to each.
+            <span className="text-muted">Different challenges.</span>
+          </h2>
+          <p className="mt-6 text-muted leading-relaxed">
+            Our solutions are shaped around each brand's goals, audience, and market context.
           </p>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+        <ul className="grid sm:grid-cols-2 xl:grid-cols-3 gap-px bg-line border border-line">
           {INDUSTRIES.map((ind, i) => (
             <Reveal
+              as="li"
               key={ind.title}
-              delay={(i % 3) * 120}
-              className="group border-t border-neutral-200 pt-5 relative cursor-default"
+              delay={(i % 3) * 90}
+              className="group relative bg-surface hover:bg-ink p-6 transition-colors duration-300"
             >
-              <span className="absolute -top-px left-0 h-0.5 w-12 bg-era-green transition-all duration-500 group-hover:w-full" />
-              <div className="flex gap-4">
-                <span className="font-display text-2xl text-era-green leading-none transition-transform duration-300 group-hover:-translate-y-1">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <div className="font-display font-semibold text-neutral-950 mb-1">{ind.title}</div>
-                  <div className="text-sm text-neutral-500 leading-relaxed">{ind.desc}</div>
-                </div>
-              </div>
+              <span
+                className="absolute left-0 top-0 h-px w-0 bg-era-green transition-[width] duration-500 group-hover:w-full"
+                aria-hidden="true"
+              />
+              <div className="font-display text-xs text-era-green mb-4">{String(i + 1).padStart(2, "0")}</div>
+              <div className="font-display font-semibold text-white mb-1.5">{ind.title}</div>
+              <div className="text-sm text-muted leading-relaxed">{ind.desc}</div>
             </Reveal>
           ))}
-        </div>
-
-        <Reveal as="p" className="mt-14 font-display font-semibold text-neutral-950 border-l-2 border-era-green pl-4">
-          Our solutions are shaped around each brand's goals, audience, and market context.
-        </Reveal>
+        </ul>
       </div>
     </section>
   );

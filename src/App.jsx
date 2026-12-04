@@ -5,6 +5,7 @@ import ScrollProgress from "./components/ScrollProgress.jsx";
 import About from "./components/About.jsx";
 import Services from "./components/Services.jsx";
 import Approach from "./components/Approach.jsx";
+import Portfolio from "./components/Portfolio.jsx";
 import Industries from "./components/Industries.jsx";
 import WhyUs from "./components/WhyUs.jsx";
 import Contact from "./components/Contact.jsx";
@@ -21,6 +22,7 @@ export default function App() {
       <About />
       <Approach />
       <Services />
+      <Portfolio />
       <Industries />
       <WhyUs />
       <Contact />

@@ -298,6 +298,57 @@ body {
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.35);
 }
 
+/* ---------- Service rows: icon pops in, then each has its own hover motion ---------- */
+.svc-row .svc-icon {
+  transform: scale(0.6) rotate(-12deg);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s, opacity 0.5s 0.25s,
+    background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.svc-row.is-visible .svc-icon {
+  transform: none;
+  opacity: 1;
+}
+
+@keyframes svcRise {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(3px, -5px); }
+}
+
+@keyframes svcDraw {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg); }
+  60% { transform: rotate(8deg); }
+}
+
+@keyframes svcClap {
+  0%, 100% { transform: rotate(0) scale(1); }
+  30% { transform: rotate(-10deg) scale(1.08); }
+  55% { transform: rotate(4deg) scale(0.96); }
+}
+
+@keyframes svcShout {
+  0%, 100% { transform: scale(1) rotate(0); }
+  20%, 60% { transform: scale(1.12) rotate(-6deg); }
+  40%, 80% { transform: scale(1.04) rotate(4deg); }
+}
+
+.svc-rise:hover .svc-icon svg { animation: svcRise 0.8s ease-in-out infinite; }
+.svc-draw:hover .svc-icon svg { animation: svcDraw 0.9s ease-in-out infinite; }
+.svc-clap:hover .svc-icon svg { animation: svcClap 0.7s ease-in-out infinite; }
+.svc-shout:hover .svc-icon svg { animation: svcShout 0.9s ease-in-out infinite; }
+
+/* Portfolio: image zoom and caption slide on hover. */
+.work-card img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s;
+}
+
+.work-card:hover img,
+.work-card:focus-visible img {
+  transform: scale(1.05);
+}
+
 /* ---------- Touch screens and phones ---------- */
 /* Smaller pointer glows so they fit small screens. */
 @media (hover: none), (max-width: 767px) {
@@ -347,8 +398,16 @@ body {
     transform: none;
   }
 
-  .reveal .reveal-line {
+  .reveal .reveal-line,
+  .svc-row .svc-icon {
     transform: none;
+    opacity: 1;
     transition: none;
+  }
+
+  .svc-row .svc-icon svg,
+  .work-card img {
+    animation: none !important;
+    transform: none !important;
   }
 }
