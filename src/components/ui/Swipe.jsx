@@ -3,6 +3,7 @@ import { Children, cloneElement, isValidElement, useEffect, useRef, useState } f
 // On phones (< md): a horizontal, swipeable row of cards with snap points and
 // dot indicators. From md up it is a normal grid (pass grid classes via
 // `gridClass`). `as` sets the list element (ul/ol); children should be <li>s.
+// The card currently snapped into view gets data-current="true".
 export default function Swipe({ as: Tag = "ul", gridClass = "", itemClass = "", label, children }) {
   const ref = useRef(null);
   const [active, setActive] = useState(0);
@@ -35,10 +36,12 @@ export default function Swipe({ as: Tag = "ul", gridClass = "", itemClass = "", 
         aria-label={label}
         className={`swipe flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:snap-none ${gridClass}`}
       >
-        {Children.map(children, (child) =>
+        {Children.map(children, (child, i) =>
           isValidElement(child)
             ? cloneElement(child, {
                 className: `snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto ${itemClass} ${child.props.className || ""}`,
+                // The card snapped into view; sections can style it on phones.
+                "data-current": i === active ? "true" : undefined,
               })
             : child
         )}

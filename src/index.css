@@ -391,6 +391,31 @@ body {
   -webkit-text-stroke-color: #8be600;
 }
 
+/* Phones: the Why Us card swiped into view lights up (there is no hover on
+   touch screens); the others stay dimmed. */
+@media (max-width: 767px) {
+  .why-row {
+    transition: border-color 0.5s, opacity 0.5s, transform 0.5s;
+  }
+  .why-row .num-outline {
+    -webkit-text-stroke-color: #707070;
+  }
+  .why-row.is-settled:not([data-current]) {
+    opacity: 0.55;
+  }
+  .why-row[data-current] {
+    border-color: rgba(139, 230, 0, 0.45);
+  }
+  .why-row[data-current] .num-outline {
+    color: #8be600;
+    -webkit-text-stroke-color: #8be600;
+  }
+  .why-row[data-current] .why-line > span,
+  .why-row[data-current] .why-bar {
+    transform: scaleX(1);
+  }
+}
+
 /* Client tiles lift slightly on hover (after the entrance finishes). */
 @media (hover: hover) {
   .client-tile.is-settled:hover {
