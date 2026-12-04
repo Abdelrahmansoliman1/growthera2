@@ -24,32 +24,55 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Marks a nav link active when its section crosses the middle of the
-  // viewport. The hero (#home) is watched too, so scrolling back to the top
-  // clears the highlight and the URL hash.
+  // Highlights the nav link for whichever section sits at the middle of the
+  // screen. Worked out on every scroll from all sections on the page, so
+  // sections without a nav link (hero, Industries, Portfolio) clear the
+  // highlight instead of leaving the previous link stuck on.
   useEffect(() => {
-    const sections = ["#home", ...NAV_LINKS.map((l) => l.href)]
-      .map((href) => document.querySelector(href))
-      .filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          if (entry.target.id === "home") {
-            setActive("");
-            window.history.replaceState(null, "", window.location.pathname + window.location.search);
-          } else {
-            const href = `#${entry.target.id}`;
-            setActive(href);
-            window.history.replaceState(null, "", href);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
-    );
+    const navHrefs = new Set(NAV_LINKS.map((l) => l.href));
+    let current = null;
+    let frame = 0;
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    // syncUrl is false on the first run so a shared link like /#contact
+    // isn't overwritten before the browser has scrolled to it.
+    const update = (syncUrl = true) => {
+      frame = 0;
+      const mid = window.innerHeight / 2;
+      const section = [...document.querySelectorAll("section[id]")].find((s) => {
+        const r = s.getBoundingClientRect();
+        return r.top <= mid && r.bottom > mid;
+      });
+      const id = section ? section.id : "home";
+      if (id === current) return;
+      current = id;
+
+      const href = `#${id}`;
+      setActive(navHrefs.has(href) ? href : "");
+      if (!syncUrl) return;
+      // Keep the URL in step: no hash on the hero, the section's hash elsewhere.
+      const url = id === "home" ? window.location.pathname + window.location.search : href;
+      window.history.replaceState(null, "", url);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(() => update());
+    };
+
+    // The page is rendered by JavaScript, so the browser's own jump to a
+    // shared link like /#clients happens too early. Do it once here instead.
+    if (window.location.hash.length > 1) {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: "instant" });
+    }
+
+    update(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Mobile menu: lock page scroll, close on Escape, close if resized to desktop.

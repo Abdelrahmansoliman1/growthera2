@@ -1,6 +1,7 @@
-import Eyebrow from "./ui/Eyebrow.jsx";
-import Reveal, { trackPointer } from "./ui/Reveal.jsx";
+import SectionHeading from "./ui/SectionHeading.jsx";
+import Reveal from "./ui/Reveal.jsx";
 
+// From the Growth Era Company Profile 2026 (page 17).
 const REASONS = [
   { title: "Strategy Before Execution", desc: "Your goals first, then the right direction." },
   { title: "Creativity With Purpose", desc: "Ideas that communicate clearly and serve an objective." },
@@ -14,38 +15,50 @@ export default function WhyUs() {
   return (
     <section
       id="why-us"
-      className="scroll-mt-20 bg-neutral-50 border-y border-neutral-200 px-6 md:px-10 py-24 md:py-28"
+      className="relative scroll-mt-20 overflow-clip bg-ink border-t border-line px-6 md:px-10 py-24 md:py-32"
     >
-      <div className="max-w-6xl mx-auto">
-        <Reveal className="mb-14">
-          <Eyebrow>Why Growth Era?</Eyebrow>
-          <h2 className="font-display font-bold text-3xl md:text-4xl text-neutral-950">
-          More than marketing.
-          <br />
-          <span className="text-era-green">A partner in growth.</span>
-          </h2>
-        </Reveal>
+      <div
+        className="pointer-events-none absolute -right-40 top-10 h-[460px] w-[460px] rounded-full bg-era-green/10 blur-[130px]"
+        aria-hidden="true"
+      />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {REASONS.map((r, i) => (
-            <Reveal
-              key={r.title}
-              delay={(i % 3) * 120}
-              onMouseMove={trackPointer}
-              className="spotlight lift cut-card bg-white border border-neutral-200 hover:border-era-green p-7 h-full"
-            >
-              <div className="font-display text-sm text-era-green mb-3">
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <div className="font-display font-semibold text-lg text-neutral-950 mb-2">{r.title}</div>
-              <div className="text-sm text-neutral-500 leading-relaxed">{r.desc}</div>
-            </Reveal>
-          ))}
+      <div className="relative max-w-site mx-auto grid lg:grid-cols-[0.85fr_1.15fr] gap-14 lg:gap-20">
+        {/* Heading stays in view while the reasons scroll past (desktop) */}
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeading eyebrow="Why Growth Era?">
+            More than marketing.
+            <br />
+            <span className="text-era-green">A partner in growth.</span>
+          </SectionHeading>
+          <Reveal as="p" delay={100} className="mt-10 font-display font-medium text-lg md:text-xl border-l-2 border-era-green pl-4 max-w-sm">
+            Your vision. Our expertise. A shared ambition to grow.
+          </Reveal>
         </div>
 
-        <Reveal as="p" className="mt-10 font-display font-semibold text-neutral-950 border-l-2 border-era-green pl-4">
-          Your vision. Our expertise. A shared ambition to grow.
-        </Reveal>
+        <ol className="border-t border-line">
+          {REASONS.map((r, i) => (
+            <Reveal
+              as="li"
+              key={r.title}
+              delay={60}
+              className="why-row group relative border-b border-line"
+            >
+              <div className="flex gap-6 md:gap-10 py-8 md:py-10 transition-transform duration-500 ease-out group-hover:translate-x-2">
+                <span className="num-roll font-display font-semibold text-5xl md:text-6xl leading-none" aria-hidden="true">
+                  <span className="num-outline">{String(i + 1).padStart(2, "0")}</span>
+                </span>
+                <div className="pt-1">
+                  <h3 className="font-display font-semibold text-xl md:text-2xl">{r.title}</h3>
+                  <p className="mt-2 text-muted leading-relaxed">{r.desc}</p>
+                </div>
+              </div>
+              <span
+                className="absolute left-0 bottom-[-1px] h-px w-full origin-left scale-x-0 bg-era-green transition-transform duration-700 ease-out group-hover:scale-x-100"
+                aria-hidden="true"
+              />
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

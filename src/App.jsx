@@ -7,6 +7,7 @@ import Services from "./components/Services.jsx";
 import Approach from "./components/Approach.jsx";
 import Portfolio from "./components/Portfolio.jsx";
 import Industries from "./components/Industries.jsx";
+import Clients from "./components/Clients.jsx";
 import WhyUs from "./components/WhyUs.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
@@ -24,6 +25,7 @@ export default function App() {
       <Services />
       <Portfolio />
       <Industries />
+      <Clients />
       <WhyUs />
       <Contact />
       <Footer />

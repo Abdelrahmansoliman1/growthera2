@@ -349,6 +349,38 @@ body {
   transform: scale(1.05);
 }
 
+/* ---------- Why Growth Era: outlined numbers roll up, fill green on hover ---------- */
+.num-roll {
+  display: inline-block;
+  overflow: hidden;
+  min-width: 2.4ch;
+}
+
+.num-roll > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, color 0.4s, -webkit-text-stroke-color 0.4s;
+}
+
+.reveal.is-visible .num-roll > span {
+  transform: none;
+}
+
+.num-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #5c5c5c;
+}
+
+.why-row:hover .num-outline {
+  color: #8be600;
+  -webkit-text-stroke-color: #8be600;
+}
+
+/* Client tiles lift slightly on hover (after the entrance finishes). */
+.client-tile.is-settled:hover {
+  transform: translateY(-4px);
+}
+
 /* ---------- Touch screens and phones ---------- */
 /* Smaller pointer glows so they fit small screens. */
 @media (hover: none), (max-width: 767px) {
@@ -402,6 +434,12 @@ body {
   .svc-row .svc-icon {
     transform: none;
     opacity: 1;
+    transition: none;
+  }
+
+  .num-roll > span,
+  .client-tile.is-settled:hover {
+    transform: none !important;
     transition: none;
   }
 
